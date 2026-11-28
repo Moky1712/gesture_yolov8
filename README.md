@@ -19,6 +19,7 @@ python train.py --epochs 30
 # 3. Tester
 python demo.py photo.jpg
 python demo.py              # webcam
+python plot_metrics.py      # courbes P/R, F1, confusion -> runs/plots/
 
 # 4. Exporter pour la STM32
 python export_onnx.py       # -> exports/gesture_yolov8n.onnx

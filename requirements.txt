@@ -3,5 +3,6 @@ torchvision
 ultralytics   # uniquement pour l'architecture YOLOv8n, ses poids et sa loss (testé avec 8.4.218)
 pillow
 opencv-python
+matplotlib   # seulement pour plot_metrics.py
 onnx
 huggingface_hub   # seulement pour download_hagrid_sample.py
