@@ -14,7 +14,6 @@ from config import HAGRID_DIR
 HAGRID_DIR.mkdir(exist_ok=True)
 zip_path = hf_hub_download("cj-mills/hagrid-sample-30k-384p", "hagrid-sample-30k-384p.zip",
                            repo_type="dataset", local_dir=HAGRID_DIR)
-print(f"Dézippage de {zip_path} ...")
+
 with zipfile.ZipFile(zip_path) as z:
     z.extractall(HAGRID_DIR)
-print(f"OK -> {HAGRID_DIR}  (lancer ensuite : python prepare_hagrid.py)")

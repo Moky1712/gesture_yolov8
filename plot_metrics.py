@@ -1,16 +1,3 @@
-"""Courbes de métriques du modèle entraîné sur un split (test par défaut).
-
-Usage : python plot_metrics.py [--split test] [--batch 64]
-
-Produit dans runs/plots/ :
-    pr_curve.png         courbe précision / rappel par classe + AP@0.5 (et mAP)
-    vs_confidence.png    précision, rappel et F1 en fonction du seuil de confiance
-    confusion_matrix.png matrice de confusion au seuil CONF_THRESHOLD
-    per_class.png        précision / rappel / F1 par classe au seuil CONF_THRESHOLD
-
-Une détection est juste si IoU >= 0.5 avec une vraie main de la même classe
-(chaque vraie main est associée au plus une fois, détections triées par score).
-"""
 import argparse
 
 import matplotlib
