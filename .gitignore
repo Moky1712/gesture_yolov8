@@ -1,0 +1,4 @@
+data/
+hagrid/
+__pycache__/
+*.pyc
