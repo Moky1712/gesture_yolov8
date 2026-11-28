@@ -26,3 +26,27 @@ python export_onnx.py       # -> exports/gesture_yolov8n.onnx
 ```
 
 Tous les réglages sont dans `config.py`.
+
+## Résultats
+
+`runs/best.pt` évalué sur le split test (724 images), IoU ≥ 0.5,
+seuil de confiance 0.4 (`python plot_metrics.py`) :
+
+| classe     | AP@0.5 | Précision | Rappel | F1    |
+|------------|--------|-----------|--------|-------|
+| fist       | 0.988  | 0.988     | 0.976  | 0.982 |
+| like       | 0.982  | 0.968     | 0.968  | 0.968 |
+| palm       | 0.973  | 0.995     | 0.973  | 0.984 |
+| peace      | 0.976  | 0.972     | 0.972  | 0.972 |
+| no_gesture | 0.811  | 0.867     | 0.758  | 0.809 |
+
+**mAP@0.5 : 0.946.** Les quatre gestes sont presque jamais confondus entre eux ;
+`no_gesture` est la classe la plus difficile (mains ratées ou détectées à tort).
+
+| Courbe précision / rappel | Précision / rappel / F1 selon le seuil |
+|---|---|
+| ![Courbe précision / rappel](runs/plots/pr_curve.png) | ![Métriques selon le seuil](runs/plots/vs_confidence.png) |
+
+| Matrice de confusion | Métriques par classe |
+|---|---|
+| ![Matrice de confusion](runs/plots/confusion_matrix.png) | ![Métriques par classe](runs/plots/per_class.png) |
